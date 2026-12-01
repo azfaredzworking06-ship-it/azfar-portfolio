@@ -2076,8 +2076,20 @@ main { scrollbar-gutter: stable; } /* no layout jump when a modal locks scrollin
 
 /* ---------- Tablet / phone refinements ---------- */
 @media (max-width: 980px) {
-  .project-actions { margin-top: 0; } /* .tags already pushes this block down */
+  .project-actions { margin-top: 0; flex-wrap: wrap; row-gap: 4px; } /* .tags already pushes this block down */
+  .project-actions .link-arrow,
+  .quick-look { white-space: nowrap; }
   .hero-portrait { perspective: none; }
+
+  /* Work carousel: the desktop repeat(3, 1fr) template was still winning over
+     grid-auto-columns, squeezing all three cards into one screen. Reset it so
+     the cards sit in a swipeable row at their intended width. */
+  .work-grid {
+    grid-template-columns: none;
+    grid-template-rows: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 320px);
+  }
 }
 
 @media (max-width: 768px) {
