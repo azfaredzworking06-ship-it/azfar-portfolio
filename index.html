@@ -59,7 +59,7 @@
 
     <!-- ================= HERO ================= -->
     <section class="hero" id="home">
-      <div class="hero-portrait reveal">
+      <div class="hero-portrait reveal" data-tilt>
         <div class="portrait-frame">
           <!-- #2: image dimensions + fetchpriority -->
           <img src="hero-cut.png" alt="Portrait of Azfar Edzham" width="403" height="875" fetchpriority="high" />
@@ -82,14 +82,28 @@
           </div>
 
           <ul class="pill-row reveal">
-            <li>Creative Projects</li>
-            <li>Web & Design</li>
-            <li>Curiosity</li>
-            <li>Always Learning</li>
+            <li><a href="#work">Creative Projects</a></li>
+            <li><a href="#work">Web & Design</a></li>
+            <li><a href="#gallery">Curiosity</a></li>
+            <li><a href="#gallery">Always Learning</a></li>
           </ul>
         </div>
       </div>
     </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" id="marquee" role="region" aria-label="Interests and current focus">
+      <div class="marquee-track">
+        <span>Creative projects</span>
+        <span>Web &amp; design</span>
+        <span>Curious by default</span>
+        <span>Learning as I go</span>
+        <span>Building side projects</span>
+        <span>Trying new ideas</span>
+        <span>Open to collabs</span>
+        <span>Fuelled by coffee</span>
+      </div>
+    </div>
 
     <!-- ================= ABOUT ================= -->
     <section class="section" id="about">
@@ -126,7 +140,7 @@
               <div><dt>Experience</dt><dd>More to go</dd></div>
               <div><dt>Focus</dt><dd>Everything I enjoy</dd></div>
               <div><dt>Tools</dt><dd>Curiosity & coffee</dd></div>
-              <div><dt>Status</dt><dd class="status">Alive</dd></div>
+              <div><dt>Status</dt><dd class="status"><button type="button" class="status-btn" id="statusBtn" title="Click to change" aria-label="Status: Alive. Activate to show another status."><span class="status-text" id="statusText">Alive</span><span class="status-hint" aria-hidden="true">↻</span></button><span class="sr-only" id="statusLive" aria-live="polite"></span></dd></div>
             </dl>
           </aside>
         </div>
@@ -141,20 +155,20 @@
         <p class="section-sub reveal">A few moments from the studio, the desk, and the road.</p>
 
         <div class="gallery-grid">
-          <button class="gallery-item reveal" data-lightbox="gallery1.png">
-            <img src="gallery1.png" width="600" height="600" loading="lazy" />
+          <button class="gallery-item reveal" data-lightbox="gallery1.png" data-caption="Hari Raya vibes in maroon">
+            <img src="gallery1.png" alt="" width="600" height="600" loading="lazy" />
             <span class="gallery-caption">Hari Raya vibes in maroon</span>
           </button>
-          <button class="gallery-item reveal" data-lightbox="gallery2.png">
-            <img src="gallery2.png" width="600" height="600" loading="lazy" />
+          <button class="gallery-item reveal" data-lightbox="gallery2.png" data-caption="Chasing waterfalls at Lata Kinjang with the boys">
+            <img src="gallery2.png" alt="" width="600" height="600" loading="lazy" />
             <span class="gallery-caption">Chasing waterfalls at Lata Kinjang with the boys</span>
           </button>
-          <button class="gallery-item reveal" data-lightbox="gallery3.png">
-            <img src="gallery3.png" width="600" height="600" loading="lazy" />
+          <button class="gallery-item reveal" data-lightbox="gallery3.png" data-caption="Last diploma paper officially done">
+            <img src="gallery3.png" alt="" width="600" height="600" loading="lazy" />
             <span class="gallery-caption">Last diploma paper officially done</span>
           </button>
-          <button class="gallery-item reveal" data-lightbox="gallery4.png">
-            <img src="gallery4.png" width="600" height="600" loading="lazy" />
+          <button class="gallery-item reveal" data-lightbox="gallery4.png" data-caption="Day one of internship with the crew">
+            <img src="gallery4.png" alt="" width="600" height="600" loading="lazy" />
             <span class="gallery-caption">Day one of internship with the crew</span>
           </button>
         </div>
@@ -170,37 +184,46 @@
 		<div class="work-grid" id="workGrid">
 
           <!-- PROJECT 01 -->
-          <article class="project reveal">
+          <article class="project reveal" data-project="portfolio">
             <div class="project-thumb thumb-a" data-tilt><span>01</span></div>
             <div class="project-body">
               <h3>Portfolio</h3>
               <p>My personal site — built from scratch to practice responsive layouts and CSS custom properties.</p>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-              <a href="#home" class="link-arrow">View live <span>↗</span></a>
+              <div class="project-actions">
+                <a href="#home" class="link-arrow">View live <span>↗</span></a>
+                <button type="button" class="quick-look" data-project-open="portfolio" aria-haspopup="dialog">Quick look</button>
+              </div>
             </div>
           </article>
 
           <!-- PROJECT 02 — Expense Tracker -->
-          <article class="project reveal">
+          <article class="project reveal" data-project="expense-tracker">
             <div class="project-thumb thumb-b" data-tilt><span>02</span></div>
             <div class="project-body">
               <h3>Expense Tracker</h3>
               <p>A personal finance tool to log income and expenses. Learned how to manage state and save data locally in the browser using localStorage.</p>
               <ul class="tags"><li>JavaScript</li><li>localStorage</li><li>UI Design</li></ul>
               <!-- Update this href to your live link -->
-              <a href="https://github.com/azfaredzworking06-ship-it/expense-tracker" class="link-arrow" target="_blank" rel="noopener">View live <span>↗</span></a>
+              <div class="project-actions">
+                <a href="https://github.com/azfaredzworking06-ship-it/expense-tracker" class="link-arrow" target="_blank" rel="noopener">View live <span>↗</span></a>
+                <button type="button" class="quick-look" data-project-open="expense-tracker" aria-haspopup="dialog">Quick look</button>
+              </div>
             </div>
           </article>
 
           <!-- PROJECT 03 — Badminton Court Booking -->
-          <article class="project reveal">
+          <article class="project reveal" data-project="court-booking">
             <div class="project-thumb thumb-c" data-tilt><span>03</span></div>
             <div class="project-body">
               <h3>Court Booking System</h3>
               <p>A live scheduling platform for booking badminton courts. Built to handle real-time availability, prevent double-booking, and manage user reservations.</p>
               <ul class="tags"><li>Live System</li><li>Booking</li><li>Backend</li></ul>
               <!-- Update this href to your live link -->
-              <a href="https://dewanpuspanitabookingcourt.netlify.app/" class="link-arrow" target="_blank" rel="noopener">View live <span>↗</span></a>
+              <div class="project-actions">
+                <a href="https://dewanpuspanitabookingcourt.netlify.app/" class="link-arrow" target="_blank" rel="noopener">View live <span>↗</span></a>
+                <button type="button" class="quick-look" data-project-open="court-booking" aria-haspopup="dialog">Quick look</button>
+              </div>
             </div>
           </article>
 
@@ -247,7 +270,12 @@
         </div>
 
         <p class="direct-email reveal">
-          Prefer email? <a href="mailto:azfaredzworking06@gmail.com">azfaredzworking06@gmail.com</a>
+          Prefer email? <a href="mailto:azfaredzworking06@gmail.com" id="emailLink">azfaredzworking06@gmail.com</a>
+          <button type="button" class="copy-btn" id="copyEmailBtn" data-email="azfaredzworking06@gmail.com" title="Copy email address">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+          <span class="sr-only" id="copyLive" aria-live="polite"></span>
         </p>
       </div>
     </section>
@@ -255,7 +283,7 @@
     <!-- ================= FOOTER (now inside <main>) ================= -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> Azfar Edzham. Made with care and curiosity. · Best viewed on desktop.</p>
+        <p>© <span id="year"></span> Azfar Edzham. Made with care and curiosity. Best viewed on desktop.</p>
         <div class="footer-links">
           <a href="#home">Back to top ↑</a>
         </div>
@@ -272,7 +300,40 @@
     <figure class="lightbox-figure">
       <img id="lightboxImg" src="" alt="" />
       <figcaption id="lightboxCaption"></figcaption>
+      <p class="lightbox-count" id="lightboxCount" aria-live="polite"></p>
     </figure>
+  </div>
+
+  <!-- ================= PROJECT QUICK LOOK ================= -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-panel" id="pmPanel" tabindex="-1">
+      <button type="button" class="modal-close" id="pmClose" aria-label="Close project preview">×</button>
+      <div class="modal-scroll" id="pmScroll">
+        <div class="modal-media" id="pmMedia"></div>
+        <div class="modal-body">
+          <p class="modal-kicker" id="pmKicker"></p>
+          <h3 id="pmTitle"></h3>
+          <p class="modal-summary" id="pmSummary"></p>
+
+          <div class="modal-cols">
+            <section><h4>Highlights</h4><ul class="modal-list" id="pmHighlights"></ul></section>
+            <section><h4>What I learned</h4><ul class="modal-list" id="pmLearned"></ul></section>
+          </div>
+
+          <ul class="tags" id="pmTags"></ul>
+
+          <div class="modal-actions">
+            <a class="btn btn-primary" id="pmLive" target="_blank" rel="noopener">Live demo ↗</a>
+            <a class="btn btn-ghost" id="pmGithub" target="_blank" rel="noopener">GitHub ↗</a>
+            <div class="modal-pager">
+              <button type="button" id="pmPrev" aria-label="Previous project">‹</button>
+              <button type="button" id="pmNext" aria-label="Next project">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ================= SECTION DOTS ================= -->
