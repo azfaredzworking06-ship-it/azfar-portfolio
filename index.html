@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <!-- #1: viewport-fit=cover + theme-color -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0605" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FAF6F3" media="(prefers-color-scheme: light)" />
+  <title>Azfar Edzham — Aspiring Developer</title>
+  <meta name="description" content="Personal portfolio of Azfar Edzham — a computer science beginner building small web projects and learning in public." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="Azfar Edzham, home">
+        Azfar<span>.</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-portrait reveal">
+        <div class="portrait-frame">
+          <!-- #2: image dimensions + fetchpriority -->
+          <img src="hero-cut.png" alt="Portrait of Azfar Edzham" width="403" height="875" fetchpriority="high" />
+        </div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow reveal">
+            <span id="statusRotator">💻 Best on Desktop view</span>
+          </p>
+
+          <h1 class="reveal" data-split>
+            Hi, I'm Azfar. I'm learning to build for the web, one small project at a time.
+          </h1>
+
+          <div class="hero-cta reveal">
+            <a href="#work" class="btn btn-primary" data-magnetic>See what I'm building</a>
+            <a href="#contact" class="btn btn-ghost" data-magnetic>Get in touch</a>
+          </div>
+
+          <ul class="pill-row reveal">
+            <li>Learning HTML/CSS</li>
+            <li>JavaScript</li>
+            <li>UI Design</li>
+            <li>Problem Solving</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section-label reveal">About</p>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <h2>Always learning, always building.</h2>
+            <p>
+              I'm at the very beginning of my computer science journey, and I'm loving every minute of it.
+              I'm currently diving headfirst into how the web works, turning what I learn into real projects,
+              and figuring out how to solve problems with code.
+            </p>
+            <p>
+              I believe in building things that are simple, honest, and easy to use.
+              When I'm not studying or debugging, I'm probably exploring new tech,
+              tweaking my own website, or looking for the next thing to learn.
+            </p>
+
+            <div class="about-links">
+              <a href="https://drive.google.com/file/d/1xer4O2YZIdvnZ7o_4usjNZsMvZQywhaU/view?usp=sharing" class="link-arrow" target="_blank" rel="noopener">Download CV <span>↗</span></a>
+              <a href="https://www.linkedin.com/in/azfar-edzham-105290411" class="link-arrow" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+              <a href="#" class="link-arrow" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+            </div>
+          </div>
+
+          <aside class="facts-card reveal">
+            <h3>Quick facts</h3>
+            <dl>
+              <div><dt>Based in</dt><dd>Earth</dd></div>
+              <div><dt>Experience</dt><dd>More to go</dd></div>
+              <div><dt>Focus</dt><dd>Everything i like</dd></div>
+              <div><dt>Tools</dt><dd>Everything i use</dd></div>
+              <div><dt>Status</dt><dd class="status">Alive</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <p class="section-label reveal">Gallery</p>
+        <h2 class="section-title reveal">Me, in motion</h2>
+        <p class="section-sub reveal">A few moments from the studio, the desk, and the road.</p>
+
+        <div class="gallery-grid">
+          <button class="gallery-item reveal" data-lightbox="gallery1.png" data-caption="Deep in a design sprint">
+            <img src="gallery1.png" alt="Azfar working on a design sprint" width="600" height="600" loading="lazy" />
+            <span class="gallery-caption">Deep in a design sprint</span>
+          </button>
+          <button class="gallery-item reveal" data-lightbox="gallery2.png" data-caption="Sketching flows on paper">
+            <img src="gallery2.png" alt="Azfar sketching user flows on paper" width="600" height="600" loading="lazy" />
+            <span class="gallery-caption">Sketching flows on paper</span>
+          </button>
+          <button class="gallery-item reveal" data-lightbox="gallery3.png" data-caption="Shipping late, coffee in hand">
+            <img src="gallery3.png" alt="Azfar working late with coffee" width="600" height="600" loading="lazy" />
+            <span class="gallery-caption">Shipping late, coffee in hand</span>
+          </button>
+          <button class="gallery-item reveal" data-lightbox="gallery4.png" data-caption="Somewhere between meetings">
+            <img src="gallery4.png" alt="Azfar between meetings" width="600" height="600" loading="lazy" />
+            <span class="gallery-caption">Somewhere between meetings</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="section" id="work">
+      <div class="container">
+        <p class="section-label reveal">Selected work</p>
+        <h2 class="section-title reveal">Things I've made</h2>
+
+		<div class="work-grid" id="workGrid">
+
+          <!-- PROJECT 01 -->
+          <article class="project reveal">
+            <div class="project-thumb thumb-a" data-tilt><span>01</span></div>
+            <div class="project-body">
+              <h3>Portfolio</h3>
+              <p>My personal site — built from scratch to practice responsive layouts and CSS custom properties.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <a href="#home" class="link-arrow">View live <span>↗</span></a>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 — Expense Tracker -->
+          <article class="project reveal">
+            <div class="project-thumb thumb-b" data-tilt><span>02</span></div>
+            <div class="project-body">
+              <h3>Expense Tracker</h3>
+              <p>A personal finance tool to log income and expenses. Learned how to manage state and save data locally in the browser using localStorage.</p>
+              <ul class="tags"><li>JavaScript</li><li>localStorage</li><li>UI Design</li></ul>
+              <!-- Update this href to your live link -->
+              <a href="https://github.com/azfaredzworking06-ship-it/expense-tracker" class="link-arrow" target="_blank" rel="noopener">View live <span>↗</span></a>
+            </div>
+          </article>
+
+          <!-- PROJECT 03 — Badminton Court Booking -->
+          <article class="project reveal">
+            <div class="project-thumb thumb-c" data-tilt><span>03</span></div>
+            <div class="project-body">
+              <h3>Court Booking System</h3>
+              <p>A live scheduling platform for booking badminton courts. Built to handle real-time availability, prevent double-booking, and manage user reservations.</p>
+              <ul class="tags"><li>Live System</li><li>Booking</li><li>Backend</li></ul>
+              <!-- Update this href to your live link -->
+              <a href="https://dewanpuspanitabookingcourt.netlify.app/" class="link-arrow" target="_blank" rel="noopener">View live <span>↗</span></a>
+            </div>
+          </article>
+
+		</div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <p class="section-label reveal">Connect</p>
+
+        <div class="social-header reveal">
+          <h2>Let's connect.</h2>
+          <p>I'm always down to chat about code, tech, or new ideas. Catch me on any of these platforms:</p>
+        </div>
+
+        <div class="social-grid reveal">
+
+          <a href="https://www.instagram.com/azfredzhm_?knvt=MXU3bnlldXBiY2l3OA==" class="social-card" target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </div>
+            <span class="social-name">Instagram</span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@azfredzhm_?_r=1&_t=ZS-9Bh38mPVtsD" class="social-card" target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+            </div>
+            <span class="social-name">TikTok</span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="https://www.facebook.com/share/1BWYLjMZLZ/" class="social-card" target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </div>
+            <span class="social-name">Facebook</span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+        </div>
+
+        <p class="direct-email reveal">
+          Prefer email? <a href="mailto:azfaredzworking06@gmail.com">azfaredzworking06@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER (now inside <main>) ================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Azfar Edzham. Built by hand with HTML, CSS &amp; JS.</p>
+        <div class="footer-links">
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">›</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- ================= SECTION DOTS ================= -->
+  <nav class="section-dots" id="sectionDots" aria-label="Section navigation">
+    <button class="section-dot" data-target="#home"     aria-label="Home"></button>
+    <button class="section-dot" data-target="#about"    aria-label="About"></button>
+    <button class="section-dot" data-target="#gallery"  aria-label="Gallery"></button>
+    <button class="section-dot" data-target="#work"     aria-label="Work"></button>
+    <button class="section-dot" data-target="#contact"  aria-label="Contact"></button>
+  </nav>
+
+  <!-- #3: bottom tab bar (native-app feel on mobile) -->
+  <nav class="tabbar" aria-label="Quick navigation">
+    <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a>
+    <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/></svg>Gallery</a>
+    <a href="#work"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Work</a>
+    <a href="#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  </nav>
+
+  <div class="egg-overlay" id="eggOverlay" aria-hidden="true">
+    <h2 id="eggText">You found the easter egg! 🥚</h2>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
