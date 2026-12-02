@@ -24,6 +24,10 @@ const isTouch = window.matchMedia('(hover: none)').matches;
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
+    
+    // ADD THESE 3 LINES:
+    toggle.classList.add('is-spinning');
+    setTimeout(() => toggle.classList.remove('is-spinning'), 400);
   });
 })();
 
@@ -322,6 +326,24 @@ const isTouch = window.matchMedia('(hover: none)').matches;
         const show = filter === 'all' || tags.includes(filter);
         p.classList.toggle('is-hidden', !show);
       });
+    });
+  });
+})();
+
+/* ============================================================
+   12a. PROJECT CARD MOUSE GLOW
+   ============================================================ */
+(function projectGlow() {
+  // Only run on desktop (hover-capable devices)
+  if (!canHover || isTouch) return;
+  
+  document.querySelectorAll('.project').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
     });
   });
 })();
@@ -1240,4 +1262,50 @@ const isTouch = window.matchMedia('(hover: none)').matches;
   };
   scroller.addEventListener('touchend', endPull, { passive: true });
   scroller.addEventListener('touchcancel', endPull, { passive: true });
+})();
+/* ============================================================
+   TERMINAL LINE NUMBER GENERATOR (For both windows)
+   ============================================================ */
+(function generateLineNumbers() {
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      const lineHeight = 18; // Updated to match your new CSS
+
+      // Helper function to build the numbers
+      const buildLines = (contentEl, containerEl) => {
+        if (!contentEl || !containerEl) return;
+        
+        const totalHeight = contentEl.offsetHeight;
+        let numLines = Math.ceil(totalHeight / lineHeight);
+        
+        // Safety net
+        if (numLines > 100 || numLines < 1) numLines = 10; 
+        
+        containerEl.innerHTML = '';
+        for (let i = 1; i <= numLines; i++) {
+          const span = document.createElement('span');
+          span.textContent = i;
+          containerEl.appendChild(span);
+        }
+      };
+
+      // 1. Generate for the Markdown window (Left)
+      const mdWindow = document.querySelector('.terminal-window:not(.terminal-data)');
+      if (mdWindow) {
+        buildLines(
+          mdWindow.querySelector('.terminal-content'),
+          mdWindow.querySelector('#mdLines')
+        );
+      }
+
+      // 2. Generate for the JSON window (Right)
+      const jsonWindow = document.querySelector('.terminal-data');
+      if (jsonWindow) {
+        buildLines(
+          jsonWindow.querySelector('.terminal-content'),
+          jsonWindow.querySelector('#jsonLines')
+        );
+      }
+    });
+  });
 })();
