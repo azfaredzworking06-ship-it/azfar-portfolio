@@ -105,45 +105,87 @@
       </div>
     </div>
 
-    <!-- ================= ABOUT ================= -->
-    <section class="section" id="about">
+
+    <!-- ================= ABOUT (TERMINAL WINDOW) ================= -->
+     <section class="section" id="about">
       <div class="container">
         <p class="section-label reveal">About</p>
 
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <h2>Always curious, always creating.</h2>
-            <p>
-              I enjoy exploring new ideas, picking up new skills, and turning small
-              sparks of inspiration into real, thoughtful projects. Whether it's
-              designing something visual or piecing together a website, I love the
-			  process of figuring things out from scratch.
-            </p>
-            <p>
-              I believe the best things are simple, honest, and easy to enjoy. When
-              I'm not working on a project, you'll probably find me exploring new
-              hobbies, tweaking this space, or looking for the next interesting
-			  thing to try.
-            </p>
-
-            <div class="about-links">
-              <a href="https://drive.google.com/file/d/1xer4O2YZIdvnZ7o_4usjNZsMvZQywhaU/view?usp=sharing" class="link-arrow" target="_blank" rel="noopener">Download CV <span>↗</span></a>
-              <a href="https://www.linkedin.com/in/azfar-edzham-105290411" class="link-arrow" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-              <a href="https://github.com/azfaredzworking06-ship-it" class="link-arrow" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        <!-- ================= WINDOW 1: MARKDOWN ================= -->
+        <div class="terminal-window reveal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
             </div>
+            <div class="terminal-title">azfar-edzham.md</div>
           </div>
 
-          <aside class="facts-card reveal">
-            <h3>Quick facts</h3>
-            <dl>
-              <div><dt>Based in</dt><dd>Earth</dd></div>
-              <div><dt>Experience</dt><dd>More to go</dd></div>
-              <div><dt>Focus</dt><dd>Everything I enjoy</dd></div>
-              <div><dt>Tools</dt><dd>Curiosity & coffee</dd></div>
-              <div><dt>Status</dt><dd class="status"><button type="button" class="status-btn" id="statusBtn" title="Click to change" aria-label="Status: Alive. Activate to show another status."><span class="status-text" id="statusText">Alive</span><span class="status-hint" aria-hidden="true">↻</span></button><span class="sr-only" id="statusLive" aria-live="polite"></span></dd></div>
-            </dl>
-          </aside>
+          <div class="terminal-body">
+            <!-- The JS will fill this automatically -->
+            <div class="terminal-lines" aria-hidden="true" id="mdLines"></div>
+
+            <div class="terminal-content">
+              <h2><span class="syntax-comment">##</span> Always curious, always creating.</h2>
+              
+              <!-- Changed <p> to <div class="code-line"> -->
+              <div class="code-line">
+                I enjoy exploring new ideas, picking up new skills, and turning small
+                sparks of inspiration into real, thoughtful projects. Whether it's
+                designing something visual or piecing together a website, I love the
+                process of figuring things out from scratch.
+              </div>
+              
+              <div class="code-line">
+                I believe the best things are simple, honest, and easy to enjoy. When
+                I'm not working on a project, you'll probably find me exploring new
+                hobbies, tweaking this space, or looking for the next interesting
+                thing to try.
+              </div>
+
+              <div class="code-line" style="height: 27px;"></div> <!-- Empty spacer line -->
+
+              <div class="terminal-links">
+                <div class="command-line">
+                  <span class="syntax-keyword">$</span> cat links.txt<span class="cursor"></span>
+                </div>
+                <div class="output-links">
+                  <a href="https://drive.google.com/file/d/1xer4O2YZIdvnZ7o_4usjNZsMvZQywhaU/view?usp=sharing" target="_blank" rel="noopener">Download CV <span>↗</span></a>
+                  <a href="https://www.linkedin.com/app" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+                  <a href="https://github.com/" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- ================= WINDOW 2: JSON DATA ================= -->
+        <div class="terminal-window terminal-data reveal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="terminal-title">developer.json</div>          
+          </div>
+
+          <div class="terminal-body">
+					 <div class="terminal-lines" aria-hidden="true" id="jsonLines"></div>
+            <div class="terminal-content">
+              <pre><code><span class="syntax-bracket">{</span>
+								<span class="syntax-key">"based_in"</span>: <span class="syntax-string">"Earth"</span>,
+								<span class="syntax-key">"experience"</span>: <span class="syntax-string">"More to go"</span>,
+								<span class="syntax-key">"focus"</span>: <span class="syntax-string">"Everything I enjoy"</span>,
+								<span class="syntax-key">"tools"</span>: <span class="syntax-string">"Curiosity & coffee"</span>,
+								<span class="syntax-key">"status"</span>: <span class="syntax-string">"Alive & coding"</span>,
+								<span class="syntax-key">"currently_learning"</span>: <span class="syntax-string">"React"</span>
+							<span class="syntax-bracket">}</span></code></pre>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
